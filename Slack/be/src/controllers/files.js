@@ -16,12 +16,3 @@ exports.uploadFiles = async (req, res) => {
         res.status(500).json({ data: error, message: "Error", status: "error" })
     }
 }
-exports.downloadFile = (req, res) => {
-    try {
-        let file = req.body;
-
-        console.load('downloadFile => ', file)
-    } catch (error) {
-        res.status(500).json({ data: error, message: "Error", status: "error" })
-    }
-}

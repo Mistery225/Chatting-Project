@@ -92,6 +92,6 @@ exports.updateFileList = async (socketList) => {
     let users= await User.find({});
     let userIdList = users.map((user) => {return user._id});
     let files = await File.find({});
-    multiEmit(socketList, userIdList, actions.GET_ALL_USERS, files)
+    multiEmit(socketList, userIdList, actions.FILES, files)
 }
 

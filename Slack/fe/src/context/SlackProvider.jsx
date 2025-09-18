@@ -135,6 +135,10 @@ const SlackProvider = (props) => {
         socket && socket.emit(actions.DELETE_MESSAGE, data)
     }
 
+    const getFiles = () => {
+        console.log('asdf')
+        socket && socket.emit(actions.FILES)
+    }
     const uploadFile = async (data) => {
         let files = new FormData();
         files.append('sender', data.sender);
@@ -151,19 +155,13 @@ const SlackProvider = (props) => {
         })
         socket.emit(actions.FILES)
     }
-    const downloadFile = (data) => {
-        axios({
-            url: `${process.env.REACT_APP_BASE_URL}/file/download`,
-            method: 'POST',
-            data: data
-        })
-    }
 
     const sendEmoticon = (data) => {
         socket && socket.emit(actions.EMOTICON, data);
     }
     const value = {
         CM, DM,
+        getFiles,
         sendEmoticon,
         modal, setModal,
         thread, setThread,
@@ -172,7 +170,7 @@ const SlackProvider = (props) => {
         allUsers, setAllUsers,
         fileList, setFileList,
         socketAuth, updateUser,
-        uploadFile, downloadFile,
+        uploadFile,
         threadData, setThreadData,
         getAllUsers, createChannel, updateChannel, deleteChannel,
         getMessages, createMessage, updateMessage, deleteMessage,
