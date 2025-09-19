@@ -19,6 +19,7 @@ app.use(bodyParser.json());
 app.use(cors());
 require('./src/models/User');
 
+app.use('/', express.static('public'));
 app.use('/avatar', express.static('src/assets/avatar'))
 app.get('/download/:filename/:originalname', (req, res) => {
     const { filename, originalname } = req.params;
@@ -26,7 +27,6 @@ app.get('/download/:filename/:originalname', (req, res) => {
     console.log(filename, originalname, filePath)
     res.download(filePath, originalname)
 });
-
 require("./src/routes/index")(app);
 
 const server = http.createServer(app);

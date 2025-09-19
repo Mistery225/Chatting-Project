@@ -20,7 +20,7 @@ const Thread = () => {
             <VStack w={'full'} h={'76%'} overflowY={'auto'} gap={4}>
                 {
                     threadData.messages?.map((msg, key) => {
-                        return <MessageTag w={'full'} key={key} msg={msg} />
+                        return <MessageTag w={'full'} key={key} msg={msg} isThread={'true'} />
                     })
                 }
             </VStack>

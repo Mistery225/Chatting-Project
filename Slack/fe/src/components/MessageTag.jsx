@@ -87,7 +87,7 @@ export default (props) => {
             }
             {edit && <Textarea value={editMsg} onKeyDown={updateMsg} onChange={(e) => setEditMsg(e.target.value)}/>}
             </Text>
-            <Text color='blue' cursor={'pointer'} onClick={(e) => handleReplies(e)}>Replies</Text>
+            {!props.isThread && <Text color='blue' cursor={'pointer'} onClick={(e) => handleReplies(e)}>Replies</Text>}
             <Flex>{
                 msg.emoticons.length > 0 && msg.emoticons.map((emoticon) => {
                     if (emoticon.cnt > 0) {
@@ -103,6 +103,6 @@ export default (props) => {
             }</Flex>
             <FileList setFiles={setFiles} files={files} />
         </Box>
-        <MsgActions id={msg._id} flag={msg.sender == auth._id} pin={msg.pins.includes(auth._id) ? true : false} setPin={() => setPin(msg._id)} thread={handleReplies} edit={()=>setEdit(!edit)} delete={() => deleteMsg(msg._id)} />
+        <MsgActions id={msg._id} isThread={props.isThread} flag={msg.sender == auth._id} pin={msg.pins.includes(auth._id) ? true : false} setPin={() => setPin(msg._id)} thread={handleReplies} edit={()=>setEdit(!edit)} delete={() => deleteMsg(msg._id)} />
     </Box>
 }

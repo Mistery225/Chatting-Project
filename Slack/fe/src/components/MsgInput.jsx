@@ -16,6 +16,9 @@ const MsgInput = (props) => {
     const chooseFile = (e) => {
         setFiles([...files, ...e.target.files])
     }
+    const handleMessage = (e) => {
+        setMsgText(e.target.value);
+    }
     const sendMsg = () => {
         if (!current.receiver && !current.channel || !msgText && !files.length) {
             toast.warn('Info inforrect!');
@@ -37,9 +40,9 @@ const MsgInput = (props) => {
         }
         if (files.length) {
             if (!files.length) return;
-            let fileReceivers = receivers.filter(info => info != auth._id)
             let fileData = {
-                sender:auth._id, receivers:fileReceivers, files:files
+                sender: auth._id, receivers, files: files,
+                channel: current.isDM ? null : current.channel._id,
             }
             uploadFile(fileData);
             toast.success('success')
@@ -50,7 +53,7 @@ const MsgInput = (props) => {
     }
     return (
         <VStack pos={props.pos} px={4} left={2} bottom={4} w="96%" p={2} gap={2} bg="#0002" rounded={6}>
-            <Textarea name="textArea" bg={'#0002'} cursor={'wait'} value={msgText} row={4} placeholder="Message.." onChange={(e) => setMsgText(e.target.value)}></Textarea>
+            <Textarea name="textArea" bg={'#0002'} cursor={'wait'} value={msgText} row={4} placeholder="Message.." onChange={handleMessage}></Textarea>
             <Box w={'full'} display={'flex'} gap={4} px={2}>
                 <FileList setFiles={setFiles} files={files} />
             </Box>
