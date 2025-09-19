@@ -6,6 +6,7 @@ const dotenv = require("dotenv");
 const cors = require("cors");
 const dbConn = require("./src/utils/dbConn")
 const { socketRoutes } = require("./src/routes/socket")
+const path = require('path');
 
 dotenv.config();
 
@@ -19,6 +20,13 @@ app.use(cors());
 require('./src/models/User');
 
 app.use('/avatar', express.static('src/assets/avatar'))
+app.get('/download/:filename/:originalname', (req, res) => {
+    const { filename, originalname } = req.params;
+    const filePath = path.join(__dirname + '/src/assets/files/' + filename);
+    console.log(filename, originalname, filePath)
+    res.download(filePath, originalname)
+});
+
 require("./src/routes/index")(app);
 
 const server = http.createServer(app);
