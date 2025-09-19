@@ -7,7 +7,7 @@ import FileList from "../../../components/FileList"
 
 export default (props) => {
     const { auth } = useContext(authContext);
-    const { current, fileList, setFileList, getFiles } = useContext(slackContext);
+    const { current, fileList, getFiles } = useContext(slackContext);
 
     const isDM = (file) => {
         let str = JSON.stringify(file.receivers);
@@ -16,9 +16,7 @@ export default (props) => {
         return false;
     }
     const isCM = (file) => {
-        let str = JSON.stringify(file);
-        if (file.channel == undefined || file.channel != current.channel._id) return false;
-        if (!str.includes(auth._id)) return false;
+        if(file.channel != current.channel._id) return false
         return true;
     }
     useEffect(() => {
@@ -30,14 +28,12 @@ export default (props) => {
             {
                 fileList?.map((files, key) => {
                     if (current.isDM) if (isDM(files)) {
-                        console.log('DM files => ', files)
                         return <FileList key={key} flag={'filetag'} files={files.files} />
                     }
                 })
             }{
                 fileList?.map((files, key) => {
                     if (!current.isDM) if (isCM(files)) {
-                        console.log('CM files => ', files)
                         return <FileList key={key} flag={'filetag'} files={files.files} />
                     }
                 })

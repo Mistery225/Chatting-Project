@@ -136,21 +136,21 @@ const SlackProvider = (props) => {
     }
 
     const getFiles = () => {
-        console.log('asdf')
         socket && socket.emit(actions.FILES)
     }
     const uploadFile = async (data) => {
         let files = new FormData();
         files.append('sender', data.sender);
         files.append('receivers', data.receivers);
+        files.append('channel', data.channel);
         data.files.map(file => files.append('files', file));
         await axios({
             url: `${process.env.REACT_APP_BASE_URL}/file/upload`,
             method: 'POST',
             data: files
         }).then(({ data }) => {
-            if(data == 'err') console.log('Select File!');
-        }).catch(() =>  {
+            if (data == 'err') console.log('Select File!');
+        }).catch(() => {
             console.log('File Upload Filed')
         })
         socket.emit(actions.FILES)

@@ -19,7 +19,7 @@ export default (props) => {
             <Box onClick={() => setShow(true)}>
                 <FaRegSmile />
             </Box>
-            <FaRocketchat onClick={props.thread} />
+            {!props.isThread && <FaRocketchat onClick={props.thread} />}
             <FaEdit onClick={props.edit} />
             {props.flag && <FaTrashAlt onClick={props.delete} />}
             {show && <Emoticons id={props.id} cancel={() => setShow(false)} />}
